@@ -1,0 +1,34 @@
+name: Deploy Documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'mkdocs.yml'
+  workflow_dispatch:  # Permet le déclenchement manuel
+
+permissions:
+  contents: write  # Nécessaire pour pousser vers gh-pages
+
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v7
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: 📦 Install MkDocs Material
+        run: |
+          pip install mkdocs-material
+
+      - name: 🚀 Deploy to GitHub Pages
+        run: |
+          mkdocs gh-deploy --force
