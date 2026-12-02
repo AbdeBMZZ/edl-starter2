@@ -3,8 +3,8 @@ TaskFlow Backend - FastAPI Task Management Service
 
 A RESTful API for task management with TDD approach.
 
-TP 1 & 2: Uses in-memory storage for simplicity
-TP 3: Will introduce PostgreSQL database (see migration guide)
+TP 1 & 2: In-memory storage (replaced in TP 3)
+TP 3: PostgreSQL (Supabase) via SQLAlchemy ORM, SQLite for local dev and tests
 """
 
 import uuid

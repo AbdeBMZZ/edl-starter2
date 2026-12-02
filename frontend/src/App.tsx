@@ -29,7 +29,7 @@ function App() {
     }
   };
 
-  const handleUpdateTask = async (taskId: number, updates: Partial<TaskCreate>) => {
+  const handleUpdateTask = async (taskId: string, updates: Partial<TaskCreate>) => {
     try {
       const updatedTask = await api.updateTask(taskId, updates);
       setTasks(tasks.map(task => task.id === taskId ? updatedTask : task));
@@ -39,7 +39,7 @@ function App() {
     }
   };
 
-  const handleDeleteTask = async (taskId: number) => {
+  const handleDeleteTask = async (taskId: string) => {
     try {
       await api.deleteTask(taskId);
       setTasks(tasks.filter(task => task.id !== taskId));

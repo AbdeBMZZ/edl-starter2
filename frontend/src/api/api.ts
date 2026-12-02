@@ -51,7 +51,7 @@ export const api = {
   },
 
   // Update existing task
-  async updateTask(taskId: number, updates: TaskUpdate): Promise<Task> {
+  async updateTask(taskId: string, updates: TaskUpdate): Promise<Task> {
     return apiRequest<Task>(`/tasks/${taskId}`, {
       method: 'PUT',
       body: JSON.stringify(updates),
@@ -59,7 +59,7 @@ export const api = {
   },
 
   // Delete task
-  async deleteTask(taskId: number): Promise<void> {
+  async deleteTask(taskId: string): Promise<void> {
     const url = `${API_BASE}/tasks/${taskId}`;
     const response = await fetch(url, {
       method: 'DELETE',

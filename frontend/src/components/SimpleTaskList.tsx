@@ -3,7 +3,7 @@ import { Task } from '../types/index';
 interface SimpleTaskListProps {
   tasks: Task[];
   onEdit: (task: Task) => void;
-  onDelete: (taskId: number) => void;
+  onDelete: (taskId: string) => void;
 }
 
 export function SimpleTaskList({ tasks, onEdit, onDelete }: SimpleTaskListProps) {
